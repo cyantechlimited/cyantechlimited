@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact | CYANTECH LIMITED</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@300;400;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#05101f;--bg2:#081828;--bg3:#0b1f35;
+      --card:rgba(8,24,44,0.75);
+      --cyan:#00e5ff;--teal:#00bfa5;--mint:#1de9b6;
+      --white:#eef7fb;--muted:#7a9eb8;
+      --border:rgba(0,229,255,0.13);--border-h:rgba(0,229,255,0.45);
+      --glow:0 0 24px rgba(0,229,255,0.28);--glow-lg:0 0 60px rgba(0,229,255,0.18);
+      --grad:linear-gradient(135deg,#00e5ff,#00bfa5);
+      --ff-brand:'Orbitron',sans-serif;--ff-disp:'Exo 2',sans-serif;--ff-body:'DM Sans',sans-serif;
+      --r:14px;--tr:all 0.32s cubic-bezier(.4,0,.2,1);
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--white);font-family:var(--ff-body);line-height:1.6;overflow-x:hidden}
+    ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--teal);border-radius:3px}
+
+    /* NAV */
+    .nav{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:18px 60px;transition:var(--tr)}
+    .nav.scrolled{background:rgba(5,16,31,0.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:12px 60px}
+    .nav-logo{font-family:var(--ff-brand);font-size:1.25rem;font-weight:700;letter-spacing:.12em;text-decoration:none;line-height:1}
+    .nav-logo span.cyan{color:var(--cyan)}.nav-logo span.white{color:var(--white)}
+    .nav-logo small{display:block;font-size:.45rem;letter-spacing:.35em;color:var(--teal);margin-top:2px}
+    .nav-links{display:flex;gap:36px;list-style:none}
+    .nav-links a{font-family:var(--ff-disp);font-size:.88rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;position:relative;transition:color .25s}
+    .nav-links a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--grad);border-radius:2px;transition:width .3s ease}
+    .nav-links a:hover,.nav-links a.active{color:var(--white)}
+    .nav-links a:hover::after,.nav-links a.active::after{width:100%}
+    .nav-cta{font-family:var(--ff-disp);font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bg);background:var(--grad);border:none;padding:10px 26px;border-radius:6px;cursor:pointer;text-decoration:none;transition:var(--tr);box-shadow:var(--glow)}
+    .nav-cta:hover{transform:translateY(-2px);box-shadow:var(--glow-lg)}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+    .hamburger span{width:24px;height:2px;background:var(--white);border-radius:2px;transition:var(--tr)}
+
+    /* PAGE HERO */
+    .page-hero{padding:180px 60px 100px;background:var(--bg2);position:relative;overflow:hidden}
+    .page-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.04) 1px,transparent 1px);background-size:60px 60px}
+    .page-hero::after{content:'';position:absolute;top:-120px;right:-120px;width:500px;height:500px;background:radial-gradient(circle,rgba(0,229,255,.07) 0%,transparent 65%)}
+    .page-hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:2}
+    .page-tag{font-family:var(--ff-disp);font-size:.78rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--teal);margin-bottom:16px}
+    .page-h1{font-family:var(--ff-brand);font-size:clamp(2rem,5vw,3.8rem);font-weight:900;letter-spacing:.03em;line-height:1.1;margin-bottom:20px}
+    .page-h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .page-lead{font-size:1.1rem;color:var(--muted);max-width:560px;line-height:1.7}
+
+    /* CONTACT SECTION */
+    .contact-section{padding:100px 60px;background:var(--bg)}
+    .contact-inner{max-width:1200px;margin:0 auto}
+    .contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:start}
+
+    /* CONTACT INFO */
+    .info-title{font-family:var(--ff-brand);font-size:1.4rem;font-weight:700;margin-bottom:16px}
+    .info-lead{font-size:.95rem;color:var(--muted);line-height:1.75;margin-bottom:40px}
+    .info-cards{display:flex;flex-direction:column;gap:18px}
+    .info-card{display:flex;align-items:flex-start;gap:18px;padding:22px 24px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);backdrop-filter:blur(12px);transition:var(--tr)}
+    .info-card:hover{border-color:var(--border-h);transform:translateX(5px)}
+    .info-icon{width:44px;height:44px;background:rgba(0,229,255,.08);border:1px solid var(--border-h);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .info-icon svg{width:20px;height:20px}
+    .info-label{font-family:var(--ff-disp);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+    .info-value{font-size:.92rem;color:var(--white);line-height:1.5}
+    .info-value a{color:var(--white);text-decoration:none;transition:color .25s}
+    .info-value a:hover{color:var(--cyan)}
+
+    /* OFFICES */
+    .offices{margin-top:36px}
+    .offices-title{font-family:var(--ff-disp);font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:18px}
+    .office-tags{display:flex;flex-wrap:wrap;gap:10px}
+    .office-tag{font-family:var(--ff-disp);font-size:.8rem;font-weight:600;letter-spacing:.06em;color:var(--muted);background:var(--card);border:1px solid var(--border);border-radius:20px;padding:7px 16px;transition:var(--tr)}
+    .office-tag:hover{border-color:var(--border-h);color:var(--cyan)}
+
+    /* FORM */
+    .form-wrap{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:52px 44px;backdrop-filter:blur(16px);position:relative;overflow:hidden}
+    .form-wrap::before{content:'';position:absolute;top:-80px;right:-80px;width:240px;height:240px;background:radial-gradient(circle,rgba(0,229,255,.06) 0%,transparent 70%)}
+    .form-title{font-family:var(--ff-brand);font-size:1.2rem;font-weight:700;letter-spacing:.04em;margin-bottom:6px;color:var(--white)}
+    .form-sub{font-size:.88rem;color:var(--muted);margin-bottom:34px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .form-group{margin-bottom:22px}
+    .form-label{display:block;font-family:var(--ff-disp);font-size:.75rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+    .form-input,
+    .form-select,
+    .form-textarea{
+      width:100%;
+      background:rgba(5,16,31,.6);
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:14px 18px;
+      font-family:var(--ff-body);
+      font-size:.93rem;
+      color:var(--white);
+      outline:none;
+      transition:var(--tr);
+    }
+    .form-input::placeholder,.form-textarea::placeholder{color:rgba(122,158,184,.5)}
+    .form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--border-h);box-shadow:0 0 0 3px rgba(0,229,255,.08)}
+    .form-select{cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237a9eb8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+    .form-select option{background:#081828;color:var(--white)}
+    .form-textarea{resize:vertical;min-height:130px;line-height:1.6}
+    .form-check{display:flex;align-items:flex-start;gap:12px;margin-bottom:28px}
+    .form-check input[type="checkbox"]{margin-top:3px;accent-color:var(--teal);width:16px;height:16px;flex-shrink:0;cursor:pointer}
+    .form-check label{font-size:.84rem;color:var(--muted);line-height:1.5;cursor:pointer}
+    .form-check label a{color:var(--teal);text-decoration:none}
+    .form-check label a:hover{text-decoration:underline}
+    .btn-submit{width:100%;font-family:var(--ff-disp);font-weight:700;font-size:.95rem;letter-spacing:.1em;text-transform:uppercase;background:var(--grad);color:var(--bg);border:none;padding:18px;border-radius:10px;cursor:pointer;box-shadow:var(--glow);transition:var(--tr);display:flex;align-items:center;justify-content:center;gap:10px}
+    .btn-submit:hover{transform:translateY(-3px);box-shadow:var(--glow-lg)}
+
+    /* SUCCESS STATE */
+    .form-success{display:none;text-align:center;padding:60px 20px}
+    .success-icon{width:72px;height:72px;background:rgba(0,229,255,.1);border:2px solid var(--border-h);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:var(--glow)}
+    .success-title{font-family:var(--ff-brand);font-size:1.2rem;font-weight:700;margin-bottom:10px}
+    .success-sub{font-size:.9rem;color:var(--muted);line-height:1.7}
+
+    /* MAP PLACEHOLDER */
+    .map-section{padding:0 60px 100px;background:var(--bg)}
+    .map-inner{max-width:1200px;margin:0 auto}
+    .map-placeholder{width:100%;height:360px;border-radius:20px;border:1px solid var(--border);background:var(--bg2);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .map-placeholder::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.04) 1px,transparent 1px);background-size:40px 40px}
+    .map-dots{position:absolute;inset:0}
+    .map-dot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--grad);box-shadow:var(--glow)}
+    .map-dot::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(0,229,255,.4);animation:ripple 2.5s infinite}
+    @keyframes ripple{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.5);opacity:0}}
+    .map-label{font-family:var(--ff-brand);font-size:.75rem;letter-spacing:.15em;color:var(--teal);text-align:center}
+    .map-label-sub{font-size:.75rem;color:var(--muted);margin-top:6px}
+
+    /* FAQ */
+    .faq-section{padding:80px 60px;background:var(--bg2)}
+    .faq-inner{max-width:800px;margin:0 auto}
+    .section-tag{font-family:var(--ff-disp);font-size:.75rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+    .section-h2{font-family:var(--ff-brand);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;letter-spacing:.02em;line-height:1.15;margin-bottom:18px}
+    .faq-list{margin-top:40px;display:flex;flex-direction:column;gap:14px}
+    .faq-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:var(--tr)}
+    .faq-item.open{border-color:var(--border-h)}
+    .faq-q{display:flex;align-items:center;justify-content:space-between;padding:22px 26px;cursor:pointer;font-family:var(--ff-disp);font-size:.95rem;font-weight:700;color:var(--white);user-select:none;gap:12px}
+    .faq-icon{width:24px;height:24px;border-radius:50%;background:rgba(0,229,255,.08);border:1px solid var(--border-h);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s ease}
+    .faq-item.open .faq-icon{transform:rotate(45deg)}
+    .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;font-size:.9rem;color:var(--muted);line-height:1.75;padding:0 26px}
+    .faq-item.open .faq-a{max-height:200px;padding:0 26px 22px}
+
+    /* FOOTER */
+    footer{background:#030b16;border-top:1px solid var(--border);padding:70px 60px 36px}
+    .footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:50px}
+    .footer-logo{font-family:var(--ff-brand);font-size:1.1rem;font-weight:700;letter-spacing:.1em;text-decoration:none}
+    .footer-logo span.cyan{color:var(--cyan)}.footer-logo span.white{color:var(--white)}
+    .footer-desc{margin-top:16px;font-size:.9rem;color:var(--muted);line-height:1.7;max-width:280px}
+    .footer-socials{display:flex;gap:12px;margin-top:24px}
+    .social-icon{width:36px;height:36px;border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;transition:var(--tr)}
+    .social-icon:hover{border-color:var(--border-h);color:var(--cyan);background:rgba(0,229,255,.06)}
+    .footer-col h4{font-family:var(--ff-disp);font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--white);margin-bottom:20px}
+    .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+    .footer-col ul a{font-size:.88rem;color:var(--muted);text-decoration:none;transition:color .25s}
+    .footer-col ul a:hover{color:var(--cyan)}
+    .footer-bottom{max-width:1200px;margin:50px auto 0;border-top:1px solid var(--border);padding-top:24px;display:flex;align-items:center;justify-content:space-between}
+    .footer-copy{font-size:.82rem;color:var(--muted)}
+    .footer-badge{font-family:var(--ff-brand);font-size:.65rem;letter-spacing:.15em;color:var(--teal)}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.left{transform:translateX(-40px)}.reveal.right{transform:translateX(40px)}
+    .reveal.visible{opacity:1;transform:translate(0)}
+
+    /* RESPONSIVE */
+    @media(max-width:1024px){
+      .contact-grid{grid-template-columns:1fr;gap:50px}
+      .footer-grid{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:768px){
+      .nav{padding:16px 24px}.nav.scrolled{padding:12px 24px}
+      .nav-links,.nav-cta{display:none}.hamburger{display:flex}
+      .page-hero{padding:140px 24px 70px}
+      .contact-section{padding:70px 24px}
+      .map-section{padding:0 24px 70px}
+      .faq-section{padding:60px 24px}
+      .form-wrap{padding:34px 24px}
+      .form-row{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="mainNav">
+    <a href="index.html" class="nav-logo">
+      <span class="cyan">CYAN</span><span class="white">TECH</span>
+      <small>LIMITED</small>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Get Started</a>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <p class="page-tag reveal">Get In Touch</p>
+      <h1 class="page-h1 reveal" style="transition-delay:.1s">
+        Let's Power Your<br/><em>Vision Together</em>
+      </h1>
+      <p class="page-lead reveal" style="transition-delay:.2s">
+        Have a project in mind? Looking to explore a partnership? We'd love to hear from you. Our team typically responds within one business day.
+      </p>
+    </div>
+  </div>
+
+  <!-- CONTACT SECTION -->
+  <section class="contact-section">
+    <div class="contact-inner">
+      <div class="contact-grid">
+
+        <!-- LEFT: INFO -->
+        <div>
+          <h2 class="info-title reveal">Contact Information</h2>
+          <p class="info-lead reveal" style="transition-delay:.1s">
+            Our global team is ready to support your clean energy ambitions. Reach out via any channel below or fill out the form.
+          </p>
+          <div class="info-cards">
+            <div class="info-card reveal" style="transition-delay:.15s">
+              <div class="info-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.8" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 0112 1.18 2 2 0 0112 3.18v3a2 2 0 011.91 2.78l-2.17 2.17a16 16 0 006.29 6.29l2.17-2.17A2 2 0 0122 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="info-label">Phone</div>
+                <div class="info-value"><a href="tel:+442071234567">+44 (0)20 7123 4567</a></div>
+              </div>
+            </div>
+            <div class="info-card reveal" style="transition-delay:.25s">
+              <div class="info-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <div class="info-label">Email</div>
+                <div class="info-value"><a href="mailto:info@cyantech.energy">info@cyantech.energy</a><br/><a href="mailto:projects@cyantech.energy">projects@cyantech.energy</a></div>
+              </div>
+            </div>
+            <div class="info-card reveal" style="transition-delay:.35s">
+              <div class="info-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.8" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <div class="info-label">Global HQ</div>
+                <div class="info-value">One Cyantech Plaza, 14 Harbour View Lane<br/>Copenhagen, DK-1050, Denmark</div>
+              </div>
+            </div>
+            <div class="info-card reveal" style="transition-delay:.45s">
+              <div class="info-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <div class="info-label">Office Hours</div>
+                <div class="info-value">Monday – Friday: 08:00 – 18:00 CET<br/>24/7 Operations Hotline Available</div>
+              </div>
+            </div>
+          </div>
+          <div class="offices reveal" style="transition-delay:.5s">
+            <div class="offices-title">Regional Offices</div>
+            <div class="office-tags">
+              <span class="office-tag">🇩🇰 Copenhagen (HQ)</span>
+              <span class="office-tag">🇬🇧 London</span>
+              <span class="office-tag">🇩🇪 Berlin</span>
+              <span class="office-tag">🇳🇬 Lagos</span>
+              <span class="office-tag">🇿🇦 Cape Town</span>
+              <span class="office-tag">🇸🇬 Singapore</span>
+              <span class="office-tag">🇧🇷 São Paulo</span>
+              <span class="office-tag">🇦🇪 Dubai</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: FORM -->
+        <div class="form-wrap reveal right">
+          <div class="form-title">Send Us a Message</div>
+          <div class="form-sub">Fill in your details and we'll be in touch within 24 hours.</div>
+          <form id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="firstName">First Name</label>
+                <input class="form-input" type="text" id="firstName" placeholder="Elena" required/>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="lastName">Last Name</label>
+                <input class="form-input" type="text" id="lastName" placeholder="Marsh" required/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address</label>
+              <input class="form-input" type="email" id="email" placeholder="elena@company.com" required/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="company">Company / Organisation</label>
+              <input class="form-input" type="text" id="company" placeholder="Your company name"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="enquiry">Enquiry Type</label>
+              <select class="form-select" id="enquiry">
+                <option value="">Select an option...</option>
+                <option>Wind Energy Project</option>
+                <option>Solar Power Development</option>
+                <option>Grid Integration</option>
+                <option>Energy Storage Systems</option>
+                <option>Strategic Consulting</option>
+                <option>Partnership & Investment</option>
+                <option>General Enquiry</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="message">Your Message</label>
+              <textarea class="form-textarea" id="message" placeholder="Tell us about your project, location, capacity requirements, and timeline..." required></textarea>
+            </div>
+            <div class="form-check">
+              <input type="checkbox" id="agree" required/>
+              <label for="agree">I agree to CYANTECH's <a href="#">Privacy Policy</a> and consent to being contacted regarding my enquiry.</label>
+            </div>
+            <button type="submit" class="btn-submit">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Send Message
+            </button>
+          </form>
+          <div class="form-success" id="formSuccess">
+            <div class="success-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="success-title">Message Sent Successfully!</div>
+            <p class="success-sub">Thank you for reaching out. A member of our team will review your enquiry and respond within one business day.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP PLACEHOLDER -->
+  <section class="map-section">
+    <div class="map-inner">
+      <div class="map-placeholder reveal">
+        <div class="map-dots">
+          <!-- Copenhagen HQ -->
+          <div class="map-dot" style="top:28%;left:50%;"></div>
+          <!-- London -->
+          <div class="map-dot" style="top:30%;left:46%;animation-delay:.5s"></div>
+          <!-- Berlin -->
+          <div class="map-dot" style="top:27%;left:52%;animation-delay:1s"></div>
+          <!-- Lagos -->
+          <div class="map-dot" style="top:55%;left:48%;animation-delay:1.5s"></div>
+          <!-- Cape Town -->
+          <div class="map-dot" style="top:72%;left:50%;animation-delay:.8s"></div>
+          <!-- Singapore -->
+          <div class="map-dot" style="top:57%;left:76%;animation-delay:.3s"></div>
+          <!-- São Paulo -->
+          <div class="map-dot" style="top:63%;left:31%;animation-delay:1.2s"></div>
+          <!-- Dubai -->
+          <div class="map-dot" style="top:43%;left:62%;animation-delay:.6s"></div>
+        </div>
+        <div style="text-align:center;position:relative;z-index:2">
+          <div class="map-label">CYANTECH GLOBAL NETWORK</div>
+          <div class="map-label-sub">8 Offices · 12 Countries · 30+ Active Projects</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="faq-inner">
+      <p class="section-tag reveal">FAQs</p>
+      <h2 class="section-h2 reveal" style="transition-delay:.1s">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item reveal" style="transition-delay:.1s">
+          <div class="faq-q" onclick="toggleFAQ(this)">
+            What types of projects does CYANTECH typically work on?
+            <div class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+          </div>
+          <div class="faq-a">We develop onshore and offshore wind farms, utility-scale solar PV, battery storage systems, and grid integration projects ranging from 5MW to 300MW+. We also advise on green hydrogen, power purchase agreements, and corporate sustainability roadmaps.</div>
+        </div>
+        <div class="faq-item reveal" style="transition-delay:.2s">
+          <div class="faq-q" onclick="toggleFAQ(this)">
+            How long does it take from first contact to project start?
+            <div class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+          </div>
+          <div class="faq-a">After an initial consultation, we typically complete our discovery and feasibility phase within 4–8 weeks. Full development timelines vary by project size and jurisdiction — most utility-scale projects move from scoping to financial close in 18–36 months.</div>
+        </div>
+        <div class="faq-item reveal" style="transition-delay:.3s">
+          <div class="faq-q" onclick="toggleFAQ(this)">
+            Do you work with private developers, governments, or both?
+            <div class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+          </div>
+          <div class="faq-a">Both. We partner with private developers, institutional investors, corporates pursuing net-zero targets, and government agencies implementing national energy transition programs. We tailor our engagement model to suit each client's structure and objectives.</div>
+        </div>
+        <div class="faq-item reveal" style="transition-delay:.4s">
+          <div class="faq-q" onclick="toggleFAQ(this)">
+            Can CYANTECH assist with project financing and PPAs?
+            <div class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+          </div>
+          <div class="faq-a">Yes. Our strategic consulting division provides full advisory services on project finance structuring, debt and equity raising, PPA negotiation and offtake agreement design, green bond frameworks, and ESG reporting for lenders and investors.</div>
+        </div>
+        <div class="faq-item reveal" style="transition-delay:.5s">
+          <div class="faq-q" onclick="toggleFAQ(this)">
+            Where are your active markets?
+            <div class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+          </div>
+          <div class="faq-a">We currently operate in 12 countries across Northern and Southern Europe, Sub-Saharan Africa, the Middle East, Southeast Asia, and Latin America. We are actively expanding in new markets — if your location is not listed, please contact us to discuss feasibility.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="footer-logo"><span class="cyan">CYAN</span><span class="white">TECH</span></a>
+        <p class="footer-desc">Delivering world-class clean energy solutions across wind, solar, and smart grid technologies since 2011.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028 19.839 19.839 0 001.226-1.994.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z"/></svg></a>
+          <a href="#" class="social-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="#" class="social-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul><li><a href="about.html">About Us</a></li><li><a href="about.html#mission">Our Mission</a></li><li><a href="about.html#team">Leadership</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul><li><a href="services.html">Wind Energy</a></li><li><a href="services.html">Solar Power</a></li><li><a href="services.html">Grid Integration</a></li><li><a href="services.html">Energy Storage</a></li><li><a href="services.html">Consulting</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul><li><a href="contact.html">Contact Us</a></li><li><a href="#">Investor Relations</a></li><li><a href="#">Partnerships</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Use</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 CYANTECH LIMITED. All rights reserved.</span>
+      <span class="footer-badge">CLEAN ENERGY · INNOVATION · SUSTAINABILITY</span>
+    </div>
+  </footer>
+
+  <script>
+    // NAV
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+
+    // REVEAL
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('visible'); observer.unobserve(entry.target); }});
+    }, {threshold:0.1});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // FORM SUBMIT
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById('contactForm').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    }
+
+    // FAQ TOGGLE
+    function toggleFAQ(el) {
+      const item = el.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+  </script>
+</body>
+</html>

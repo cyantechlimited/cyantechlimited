@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About | CYANTECH LIMITED</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@300;400;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#05101f;--bg2:#081828;--bg3:#0b1f35;
+      --card:rgba(8,24,44,0.75);
+      --cyan:#00e5ff;--teal:#00bfa5;--mint:#1de9b6;
+      --white:#eef7fb;--muted:#7a9eb8;
+      --border:rgba(0,229,255,0.13);--border-h:rgba(0,229,255,0.45);
+      --glow:0 0 24px rgba(0,229,255,0.28);--glow-lg:0 0 60px rgba(0,229,255,0.18);
+      --grad:linear-gradient(135deg,#00e5ff,#00bfa5);
+      --ff-brand:'Orbitron',sans-serif;
+      --ff-disp:'Exo 2',sans-serif;
+      --ff-body:'DM Sans',sans-serif;
+      --r:14px;--tr:all 0.32s cubic-bezier(.4,0,.2,1);
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--white);font-family:var(--ff-body);line-height:1.6;overflow-x:hidden}
+    ::-webkit-scrollbar{width:6px}
+    ::-webkit-scrollbar-track{background:var(--bg)}
+    ::-webkit-scrollbar-thumb{background:var(--teal);border-radius:3px}
+
+    /* NAV */
+    .nav{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:18px 60px;transition:var(--tr)}
+    .nav.scrolled{background:rgba(5,16,31,0.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:12px 60px}
+    .nav-logo{font-family:var(--ff-brand);font-size:1.25rem;font-weight:700;letter-spacing:.12em;text-decoration:none;line-height:1}
+    .nav-logo span.cyan{color:var(--cyan)}.nav-logo span.white{color:var(--white)}
+    .nav-logo small{display:block;font-size:.45rem;letter-spacing:.35em;color:var(--teal);margin-top:2px}
+    .nav-links{display:flex;gap:36px;list-style:none}
+    .nav-links a{font-family:var(--ff-disp);font-size:.88rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;position:relative;transition:color .25s}
+    .nav-links a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--grad);border-radius:2px;transition:width .3s ease}
+    .nav-links a:hover,.nav-links a.active{color:var(--white)}
+    .nav-links a:hover::after,.nav-links a.active::after{width:100%}
+    .nav-cta{font-family:var(--ff-disp);font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bg);background:var(--grad);border:none;padding:10px 26px;border-radius:6px;cursor:pointer;text-decoration:none;transition:var(--tr);box-shadow:var(--glow)}
+    .nav-cta:hover{transform:translateY(-2px);box-shadow:var(--glow-lg)}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+    .hamburger span{width:24px;height:2px;background:var(--white);border-radius:2px;transition:var(--tr)}
+
+    /* PAGE HERO */
+    .page-hero{
+      padding: 180px 60px 100px;
+      background: var(--bg2);
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before{
+      content:'';position:absolute;inset:0;
+      background-image:
+        linear-gradient(rgba(0,229,255,.04) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(0,229,255,.04) 1px,transparent 1px);
+      background-size:60px 60px;
+    }
+    .page-hero::after{
+      content:'';position:absolute;top:-120px;right:-120px;
+      width:500px;height:500px;
+      background:radial-gradient(circle,rgba(0,229,255,.07) 0%,transparent 65%);
+    }
+    .page-hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:2}
+    .page-tag{font-family:var(--ff-disp);font-size:.78rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--teal);margin-bottom:16px}
+    .page-h1{font-family:var(--ff-brand);font-size:clamp(2rem,5vw,3.8rem);font-weight:900;letter-spacing:.03em;line-height:1.1;margin-bottom:20px}
+    .page-h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .page-lead{font-size:1.1rem;color:var(--muted);max-width:560px;line-height:1.7}
+
+    /* SECTION */
+    .section{padding:100px 60px}
+    .section-inner{max-width:1200px;margin:0 auto}
+    .section-tag{font-family:var(--ff-disp);font-size:.75rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+    .section-h2{font-family:var(--ff-brand);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;letter-spacing:.02em;line-height:1.15;margin-bottom:18px}
+    .section-lead{font-size:1rem;color:var(--muted);line-height:1.75}
+
+    /* MISSION / VISION */
+    .mission-section{background:var(--bg)}
+    .mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+    .mission-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:44px 36px;backdrop-filter:blur(12px);position:relative;overflow:hidden}
+    .mission-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad)}
+    .mission-card .mc-icon{width:52px;height:52px;background:rgba(0,229,255,.08);border:1px solid var(--border-h);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+    .mission-card h3{font-family:var(--ff-brand);font-size:1rem;letter-spacing:.06em;margin-bottom:12px;color:var(--white)}
+    .mission-card p{font-size:.93rem;color:var(--muted);line-height:1.7}
+
+    /* VALUES */
+    .values-section{background:var(--bg2)}
+    .values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:60px}
+    .val-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:40px 32px;backdrop-filter:blur(12px);transition:var(--tr);text-align:center}
+    .val-card:hover{border-color:var(--border-h);box-shadow:var(--glow);transform:translateY(-6px)}
+    .val-num{font-family:var(--ff-brand);font-size:2.5rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:16px}
+    .val-title{font-family:var(--ff-brand);font-size:.85rem;letter-spacing:.1em;color:var(--white);margin-bottom:12px}
+    .val-desc{font-size:.88rem;color:var(--muted);line-height:1.7}
+
+    /* TIMELINE */
+    .timeline-section{background:var(--bg)}
+    .timeline{position:relative;margin-top:70px;padding-left:50px}
+    .timeline::before{content:'';position:absolute;left:18px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--cyan),var(--teal),transparent)}
+    .tl-item{position:relative;margin-bottom:54px}
+    .tl-item:last-child{margin-bottom:0}
+    .tl-dot{position:absolute;left:-40px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--grad);box-shadow:var(--glow);border:3px solid var(--bg)}
+    .tl-year{font-family:var(--ff-brand);font-size:.75rem;letter-spacing:.2em;color:var(--teal);margin-bottom:8px}
+    .tl-title{font-family:var(--ff-disp);font-size:1.15rem;font-weight:700;color:var(--white);margin-bottom:8px}
+    .tl-desc{font-size:.92rem;color:var(--muted);line-height:1.7;max-width:560px}
+
+    /* TEAM */
+    .team-section{background:var(--bg2)}
+    .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px}
+    .team-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:var(--tr)}
+    .team-card:hover{border-color:var(--border-h);box-shadow:var(--glow);transform:translateY(-6px)}
+    .team-avatar{height:180px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .team-avatar-bg{
+      width:100%;height:100%;
+      background:linear-gradient(135deg,#091828,#0c2840);
+      display:flex;align-items:center;justify-content:center;
+    }
+    .team-initials{font-family:var(--ff-brand);font-size:2rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .team-info{padding:22px 20px}
+    .team-name{font-family:var(--ff-disp);font-size:1rem;font-weight:700;color:var(--white);margin-bottom:4px}
+    .team-role{font-size:.8rem;color:var(--teal);font-weight:500;letter-spacing:.05em}
+    .team-bio{font-size:.82rem;color:var(--muted);line-height:1.6;margin-top:10px}
+
+    /* CERTIFICATIONS */
+    .cert-section{background:var(--bg);padding:80px 60px}
+    .cert-inner{max-width:1200px;margin:0 auto;text-align:center}
+    .cert-grid{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin-top:50px}
+    .cert-badge{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px 32px;font-family:var(--ff-disp);font-size:.85rem;font-weight:600;letter-spacing:.08em;color:var(--white);transition:var(--tr)}
+    .cert-badge:hover{border-color:var(--border-h);box-shadow:var(--glow)}
+    .cert-badge span{display:block;font-size:.7rem;color:var(--teal);margin-top:4px;letter-spacing:.12em}
+
+    /* BUTTONS */
+    .btn-primary{display:inline-flex;align-items:center;gap:8px;font-family:var(--ff-disp);font-weight:700;font-size:.9rem;letter-spacing:.07em;text-transform:uppercase;background:var(--grad);color:var(--bg);border:none;padding:16px 36px;border-radius:8px;cursor:pointer;text-decoration:none;box-shadow:var(--glow);transition:var(--tr)}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:var(--glow-lg)}
+    .btn-outline{display:inline-flex;align-items:center;gap:8px;font-family:var(--ff-disp);font-weight:700;font-size:.9rem;letter-spacing:.07em;text-transform:uppercase;background:transparent;color:var(--cyan);border:2px solid var(--border-h);padding:14px 34px;border-radius:8px;cursor:pointer;text-decoration:none;transition:var(--tr)}
+    .btn-outline:hover{background:rgba(0,229,255,.08);transform:translateY(-3px)}
+
+    /* FOOTER */
+    footer{background:#030b16;border-top:1px solid var(--border);padding:70px 60px 36px}
+    .footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:50px}
+    .footer-logo{font-family:var(--ff-brand);font-size:1.1rem;font-weight:700;letter-spacing:.1em;text-decoration:none}
+    .footer-logo span.cyan{color:var(--cyan)}.footer-logo span.white{color:var(--white)}
+    .footer-desc{margin-top:16px;font-size:.9rem;color:var(--muted);line-height:1.7;max-width:280px}
+    .footer-socials{display:flex;gap:12px;margin-top:24px}
+    .social-icon{width:36px;height:36px;border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;transition:var(--tr)}
+    .social-icon:hover{border-color:var(--border-h);color:var(--cyan);background:rgba(0,229,255,.06)}
+    .footer-col h4{font-family:var(--ff-disp);font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--white);margin-bottom:20px}
+    .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+    .footer-col ul a{font-size:.88rem;color:var(--muted);text-decoration:none;transition:color .25s}
+    .footer-col ul a:hover{color:var(--cyan)}
+    .footer-bottom{max-width:1200px;margin:50px auto 0;border-top:1px solid var(--border);padding-top:24px;display:flex;align-items:center;justify-content:space-between}
+    .footer-copy{font-size:.82rem;color:var(--muted)}
+    .footer-badge{font-family:var(--ff-brand);font-size:.65rem;letter-spacing:.15em;color:var(--teal)}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.left{transform:translateX(-40px)}.reveal.right{transform:translateX(40px)}
+    .reveal.visible{opacity:1;transform:translate(0)}
+
+    /* RESPONSIVE */
+    @media(max-width:1024px){
+      .mission-grid{grid-template-columns:1fr}
+      .values-grid{grid-template-columns:1fr 1fr}
+      .team-grid{grid-template-columns:1fr 1fr}
+      .footer-grid{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:768px){
+      .nav{padding:16px 24px}.nav.scrolled{padding:12px 24px}
+      .nav-links,.nav-cta{display:none}.hamburger{display:flex}
+      .page-hero{padding:140px 24px 70px}
+      .section{padding:70px 24px}
+      .cert-section{padding:60px 24px}
+      .values-grid{grid-template-columns:1fr}
+      .team-grid{grid-template-columns:1fr 1fr}
+      .footer-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="mainNav">
+    <a href="index.html" class="nav-logo">
+      <span class="cyan">CYAN</span><span class="white">TECH</span>
+      <small>LIMITED</small>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Get Started</a>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <p class="page-tag reveal">Our Story</p>
+      <h1 class="page-h1 reveal" style="transition-delay:.1s">
+        Built on a Mission to<br/><em>Change Everything</em>
+      </h1>
+      <p class="page-lead reveal" style="transition-delay:.2s">
+        CYANTECH LIMITED was born from a simple conviction: that clean energy is the cornerstone of a prosperous, equitable future for every nation on Earth.
+      </p>
+    </div>
+  </div>
+
+  <!-- MISSION / VISION -->
+  <section class="section mission-section" id="mission">
+    <div class="section-inner">
+      <div class="mission-grid">
+        <div>
+          <p class="section-tag reveal">Purpose-Driven</p>
+          <h2 class="section-h2 reveal" style="transition-delay:.1s">Guided by Mission, Validated by Results</h2>
+          <p class="section-lead reveal" style="transition-delay:.2s">
+            Since our founding in 2011, CYANTECH LIMITED has grown from a boutique engineering consultancy into a global clean energy developer, deploying transformative projects across wind, solar, and smart-grid technologies. Every megawatt we produce is a step toward a world powered entirely by nature.
+          </p>
+          <p class="section-lead reveal" style="transition-delay:.3s;margin-top:18px">
+            Our team of over 350 engineers, scientists, and strategists operate in 12 countries, guided by one shared belief: the energy transition cannot wait. We move fast, build smart, and leave no carbon behind.
+          </p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:24px">
+          <div class="mission-card reveal right" style="transition-delay:.2s">
+            <div class="mc-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <h3>Our Mission</h3>
+            <p>To accelerate the global shift to renewable energy by delivering world-class clean energy infrastructure with speed, precision, and integrity.</p>
+          </div>
+          <div class="mission-card reveal right" style="transition-delay:.35s">
+            <div class="mc-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3>Our Vision</h3>
+            <p>A world where 100% of global energy demand is met by clean, renewable sources — and where no community is left behind in the transition.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE VALUES -->
+  <section class="section values-section">
+    <div class="section-inner">
+      <div style="text-align:center;max-width:600px;margin:0 auto 10px">
+        <p class="section-tag reveal">Our Principles</p>
+        <h2 class="section-h2 reveal" style="transition-delay:.1s">The Values That Drive Us</h2>
+      </div>
+      <div class="values-grid">
+        <div class="val-card reveal" style="transition-delay:.1s">
+          <div class="val-num">01</div>
+          <div class="val-title">Integrity</div>
+          <p class="val-desc">We operate with radical transparency — in our processes, our partnerships, and our environmental commitments. Trust is our most valuable asset.</p>
+        </div>
+        <div class="val-card reveal" style="transition-delay:.2s">
+          <div class="val-num">02</div>
+          <div class="val-title">Innovation</div>
+          <p class="val-desc">We challenge the status quo constantly. Our R&D teams push the boundaries of what is technically possible in clean energy systems every single day.</p>
+        </div>
+        <div class="val-card reveal" style="transition-delay:.3s">
+          <div class="val-num">03</div>
+          <div class="val-title">Impact</div>
+          <p class="val-desc">We measure success not only in megawatts, but in tonnes of CO₂ avoided, jobs created, and communities energised with clean power.</p>
+        </div>
+        <div class="val-card reveal" style="transition-delay:.4s">
+          <div class="val-num">04</div>
+          <div class="val-title">Resilience</div>
+          <p class="val-desc">Our infrastructure is engineered for the long term — designed to withstand climate volatility and deliver reliable power for decades.</p>
+        </div>
+        <div class="val-card reveal" style="transition-delay:.5s">
+          <div class="val-num">05</div>
+          <div class="val-title">Collaboration</div>
+          <p class="val-desc">We believe the energy transition requires a global coalition. We partner with governments, investors, NGOs, and communities to build shared solutions.</p>
+        </div>
+        <div class="val-card reveal" style="transition-delay:.6s">
+          <div class="val-num">06</div>
+          <div class="val-title">Excellence</div>
+          <p class="val-desc">From site assessment to commissioning, every CYANTECH project meets the highest international engineering, safety, and environmental standards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="section timeline-section">
+    <div class="section-inner">
+      <p class="section-tag reveal">Our Journey</p>
+      <h2 class="section-h2 reveal" style="transition-delay:.1s">A Decade of Impact</h2>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2011</div>
+          <div class="tl-title">Foundation of CYANTECH LIMITED</div>
+          <p class="tl-desc">Founded by Dr. Elena Marsh and a team of renewable energy engineers in Copenhagen, with a mandate to disrupt legacy energy infrastructure.</p>
+        </div>
+        <div class="tl-item reveal" style="transition-delay:.1s">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2014</div>
+          <div class="tl-title">First Commercial Wind Farm — Nordic Shore Project</div>
+          <p class="tl-desc">Commissioned our first 80MW offshore wind facility in the North Sea, powering 60,000 homes and establishing our reputation for engineering excellence.</p>
+        </div>
+        <div class="tl-item reveal" style="transition-delay:.2s">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2017</div>
+          <div class="tl-title">Solar Division Launched & Series B Funding</div>
+          <p class="tl-desc">Expanded into utility-scale solar with three simultaneous deployments across Spain, Morocco, and South Africa, raising $240M in Series B funding.</p>
+        </div>
+        <div class="tl-item reveal" style="transition-delay:.3s">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2020</div>
+          <div class="tl-title">CyanGrid Platform Release</div>
+          <p class="tl-desc">Launched our proprietary AI-powered grid management platform, reducing energy waste by an average of 18% across all managed installations.</p>
+        </div>
+        <div class="tl-item reveal" style="transition-delay:.4s">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2023</div>
+          <div class="tl-title">500MW Milestone Reached</div>
+          <p class="tl-desc">Crossed 500MW of total installed clean energy capacity across 30+ projects in 12 countries — a milestone ahead of schedule by two years.</p>
+        </div>
+        <div class="tl-item reveal" style="transition-delay:.5s">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2025</div>
+          <div class="tl-title">Global Expansion & 1GW Target</div>
+          <p class="tl-desc">Entering new markets in Southeast Asia and Latin America with a strategic goal to reach 1GW installed capacity by end of 2026.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section team-section" id="team">
+    <div class="section-inner">
+      <div style="text-align:center;max-width:600px;margin:0 auto 10px">
+        <p class="section-tag reveal">Leadership</p>
+        <h2 class="section-h2 reveal" style="transition-delay:.1s">The Minds Behind CYANTECH</h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card reveal" style="transition-delay:.1s">
+          <div class="team-avatar"><div class="team-avatar-bg"><div class="team-initials">EM</div></div></div>
+          <div class="team-info">
+            <div class="team-name">Dr. Elena Marsh</div>
+            <div class="team-role">Chief Executive Officer</div>
+            <p class="team-bio">PhD in Applied Physics, 20+ years in renewable energy development across 4 continents.</p>
+          </div>
+        </div>
+        <div class="team-card reveal" style="transition-delay:.2s">
+          <div class="team-avatar"><div class="team-avatar-bg"><div class="team-initials">JC</div></div></div>
+          <div class="team-info">
+            <div class="team-name">James Chen</div>
+            <div class="team-role">Chief Technology Officer</div>
+            <p class="team-bio">Former NASA systems engineer. Leads CYANTECH's AI-driven grid optimisation and predictive analytics.</p>
+          </div>
+        </div>
+        <div class="team-card reveal" style="transition-delay:.3s">
+          <div class="team-avatar"><div class="team-avatar-bg"><div class="team-initials">SO</div></div></div>
+          <div class="team-info">
+            <div class="team-name">Sophia Okonkwo</div>
+            <div class="team-role">Chief Operations Officer</div>
+            <p class="team-bio">Expert in large-scale project delivery. Oversaw 15+ wind and solar deployments across Africa and Europe.</p>
+          </div>
+        </div>
+        <div class="team-card reveal" style="transition-delay:.4s">
+          <div class="team-avatar"><div class="team-avatar-bg"><div class="team-initials">MR</div></div></div>
+          <div class="team-info">
+            <div class="team-name">Marcus Reinholt</div>
+            <div class="team-role">Chief Financial Officer</div>
+            <p class="team-bio">15 years in green finance and ESG-compliant investment structures across global capital markets.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="cert-section">
+    <div class="cert-inner">
+      <p class="section-tag reveal">Accreditation</p>
+      <h2 class="section-h2 reveal" style="transition-delay:.1s">Certified to the Highest Standards</h2>
+      <div class="cert-grid">
+        <div class="cert-badge reveal"><strong>ISO 14001</strong><span>Environmental Management</span></div>
+        <div class="cert-badge reveal" style="transition-delay:.1s"><strong>ISO 9001</strong><span>Quality Management Systems</span></div>
+        <div class="cert-badge reveal" style="transition-delay:.2s"><strong>IEC 61400</strong><span>Wind Turbine Standards</span></div>
+        <div class="cert-badge reveal" style="transition-delay:.3s"><strong>LEED Gold</strong><span>Sustainable Facilities</span></div>
+        <div class="cert-badge reveal" style="transition-delay:.4s"><strong>PAS 2060</strong><span>Carbon Neutrality Commitment</span></div>
+        <div class="cert-badge reveal" style="transition-delay:.5s"><strong>SBTi Verified</strong><span>Science-Based Targets</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="footer-logo"><span class="cyan">CYAN</span><span class="white">TECH</span></a>
+        <p class="footer-desc">Delivering world-class clean energy solutions across wind, solar, and smart grid technologies since 2011.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028 19.839 19.839 0 001.226-1.994.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z"/></svg></a>
+          <a href="#" class="social-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="#" class="social-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul><li><a href="about.html">About Us</a></li><li><a href="about.html#mission">Our Mission</a></li><li><a href="about.html#team">Leadership</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul><li><a href="services.html">Wind Energy</a></li><li><a href="services.html">Solar Power</a></li><li><a href="services.html">Grid Integration</a></li><li><a href="services.html">Energy Storage</a></li><li><a href="services.html">Consulting</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul><li><a href="contact.html">Contact Us</a></li><li><a href="#">Investor Relations</a></li><li><a href="#">Partnerships</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Use</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 CYANTECH LIMITED. All rights reserved.</span>
+      <span class="footer-badge">CLEAN ENERGY · INNOVATION · SUSTAINABILITY</span>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('visible'); observer.unobserve(entry.target); }});
+    }, {threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
